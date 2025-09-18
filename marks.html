@@ -1,0 +1,276 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>College Marks & Ranking</title>
+<style>
+/* === General Reset === */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+h1 { text-align: center; margin-bottom: 20px; color: #2c3e50; }
+
+/* === Form === */
+.form-container {
+  display: flex;
+  justify-content: center;
+  background: rgba(255,255,255,0.9);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  margin-bottom: 20px;
+}
+.form-container input,
+.form-container select,
+.form-container button {
+  margin: 8px 5px;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.form-container button {
+  background: #3498db;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+.form-container button:hover { background: #2980b9; }
+
+/* === Section Cards === */
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: rgba(255,255,255,0.92);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(5px);
+}
+.card h2 { margin-bottom: 10px; color: #34495e; font-size: 18px; }
+
+/* === Table Styling === */
+.table-wrapper { flex: 1; overflow-y: auto; max-height: 250px; border: 1px solid #eee; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead { position: sticky; top: 0; background: #ecf0f1; z-index: 1; }
+th, td { padding: 8px; text-align: center; border-bottom: 1px solid #ddd; }
+tr:hover { background: #f9f9f9; }
+
+/* === Buttons inside cards === */
+.controls { margin-top: 10px; display: flex; justify-content: flex-end; }
+button.danger {
+  background: #e74c3c; color: #fff; border: none; padding: 8px 12px;
+  border-radius: 6px; cursor: pointer;
+}
+button.danger:hover { background: #c0392b; }
+
+/* === Export Button === */
+.export { margin-top: 20px; display: flex; justify-content: center; }
+.export button {
+  background: #27ae60; color: #fff; border: none;
+  padding: 12px 20px; border-radius: 8px; font-size: 15px; cursor: pointer;
+}
+.export button:hover { background: #1e8449; }
+
+/* === Signature === */
+.signature {
+  text-align: center; margin-top: 30px; font-size: 14px;
+  color: #2c3e50; background: rgba(255,255,255,0.6);
+  display: inline-block; padding: 5px 10px; border-radius: 6px;
+}
+</style>
+</head>
+<body>
+
+<h1>College Marks & Ranking</h1>
+
+<!-- === Add Student Form === -->
+<div class="form-container">
+  <input type="text" id="roll" placeholder="Roll No." required>
+  <input type="text" id="name" placeholder="Student Name" required>
+  <input type="number" id="marks" placeholder="Marks" required>
+  <select id="section">
+    <option value="Sec 1">Sec 1</option>
+    <option value="Sec 2">Sec 2</option>
+    <option value="Sec 3">Sec 3</option>
+    <option value="Sec 4">Sec 4</option>
+    <option value="Sec 5">Sec 5</option>
+  </select>
+  <button onclick="addStudent()">Add Student</button>
+</div>
+
+<!-- === Section Containers === -->
+<div class="sections">
+  <!-- Section template -->
+  <div class="card">
+    <h2>Sec 1</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Roll No.</th><th>Name</th><th>Marks</th><th>Rank</th><th>Action</th></tr>
+        </thead>
+        <tbody id="sec1"></tbody>
+      </table>
+    </div>
+    <div class="controls"><button class="danger" onclick="clearSection('Sec 1')">Clear Sec 1</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Sec 2</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Roll No.</th><th>Name</th><th>Marks</th><th>Rank</th><th>Action</th></tr>
+        </thead>
+        <tbody id="sec2"></tbody>
+      </table>
+    </div>
+    <div class="controls"><button class="danger" onclick="clearSection('Sec 2')">Clear Sec 2</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Sec 3</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Roll No.</th><th>Name</th><th>Marks</th><th>Rank</th><th>Action</th></tr>
+        </thead>
+        <tbody id="sec3"></tbody>
+      </table>
+    </div>
+    <div class="controls"><button class="danger" onclick="clearSection('Sec 3')">Clear Sec 3</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Sec 4</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Roll No.</th><th>Name</th><th>Marks</th><th>Rank</th><th>Action</th></tr>
+        </thead>
+        <tbody id="sec4"></tbody>
+      </table>
+    </div>
+    <div class="controls"><button class="danger" onclick="clearSection('Sec 4')">Clear Sec 4</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Sec 5</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Roll No.</th><th>Name</th><th>Marks</th><th>Rank</th><th>Action</th></tr>
+        </thead>
+        <tbody id="sec5"></tbody>
+      </table>
+    </div>
+    <div class="controls"><button class="danger" onclick="clearSection('Sec 5')">Clear Sec 5</button></div>
+  </div>
+</div>
+
+<!-- Export -->
+<div class="export"><button onclick="exportCSV()">Export CSV</button></div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students") || "[]");
+
+function saveData() {
+  localStorage.setItem("students", JSON.stringify(students));
+}
+
+function addStudent() {
+  const roll = document.getElementById("roll").value.trim();
+  const name = document.getElementById("name").value.trim();
+  const marks = parseInt(document.getElementById("marks").value);
+  const section = document.getElementById("section").value;
+
+  if (!roll || !name || isNaN(marks)) {
+    alert("Enter valid roll no, name and marks!");
+    return;
+  }
+
+  students.push({ roll, name, marks, section });
+  saveData();
+  renderTable();
+  document.getElementById("roll").value = "";
+  document.getElementById("name").value = "";
+  document.getElementById("marks").value = "";
+}
+
+function deleteStudent(section, roll, name) {
+  students = students.filter(s => !(s.roll === roll && s.name === name && s.section === section));
+  saveData();
+  renderTable();
+}
+
+function clearSection(sec) {
+  if (!confirm(`Clear all data for ${sec}?`)) return;
+  students = students.filter(s => s.section !== sec);
+  saveData();
+  renderTable();
+}
+
+function exportCSV() {
+  if (students.length === 0) {
+    alert("No data to export!");
+    return;
+  }
+  let csv = "Roll No,Name,Marks,Section,Rank\n";
+  ["Sec 1","Sec 2","Sec 3","Sec 4","Sec 5"].forEach(sec => {
+    const secStudents = students.filter(s => s.section === sec).sort((a,b)=> b.marks - a.marks);
+    secStudents.forEach((s,i)=>{
+      csv += `${s.roll},${s.name},${s.marks},${sec},${i+1}\n`;
+    });
+  });
+
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "students.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderTable() {
+  ["sec1","sec2","sec3","sec4","sec5"].forEach((id, idx) => {
+    const sec = `Sec ${idx+1}`;
+    const tbody = document.getElementById(id);
+    tbody.innerHTML = "";
+    const secStudents = students.filter(s => s.section === sec).sort((a,b)=> b.marks - a.marks);
+    secStudents.forEach((s,i)=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${i+1}</td>
+        <td>${s.roll}</td>
+        <td>${s.name}</td>
+        <td>${s.marks}</td>
+        <td>${i+1}</td>
+        <td><button class="danger" onclick="deleteStudent('${sec}','${s.roll}','${s.name}')">Delete</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  });
+}
+
+renderTable();
+</script>
+</body>
+</html>
